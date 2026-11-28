@@ -18,18 +18,22 @@ export const validacionDescripcion = [
 
 
 export const validacionGeneros = [
-  body('genero')
+  body('generos')
     .isArray({min: 1}).withMessage('Debe tener al menos un genero'),
 
-  body('genero.*')
+  body('generos.*')
     .trim()
     .toUpperCase()
 ]
 
 
 export const validacionPlataformas = [
-  body('plataforma')
-    .isArray({min: 1}).withMessage('Debe tener al menos una plataforma')
+  body('plataformas')
+    .isArray({min: 1}).withMessage('Debe tener al menos una plataforma'),
+
+  body('plataformas.*')
+    .trim()
+    .toUpperCase()
 ]
 
 

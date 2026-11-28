@@ -4,7 +4,6 @@ import cors from 'cors'
 import { connectDB } from './Config/db-config.js'
 import videojuegosRoutes from './Routes/videojuegosRoutes.js'
 import perfilesRoutes from './Routes/perfilesRoutes.js'
-import favoritosRoutes from './Routes/favoritosRoutes.js'
 import authRoutes from './Routes/authRoutes.js'
 
 
@@ -22,7 +21,7 @@ app.use(express.json())
 connectDB()
 
 
-app.use('/', videojuegosRoutes, perfilesRoutes, favoritosRoutes, authRoutes)
+app.use('/', videojuegosRoutes, perfilesRoutes, authRoutes)
 
 
 
