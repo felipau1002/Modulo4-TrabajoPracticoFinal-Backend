@@ -13,7 +13,7 @@ export const validacionDescripcion = [
   body('descripcion')
     .trim()
     .notEmpty().withMessage('La descripcion es obligatoria')
-    .isLength({min: 20, max: 500}).withMessage('El nombre debe tener entre 20 y 500 caracteres')
+    .isLength({min: 20, max: 3000}).withMessage('El nombre debe tener entre 20 y 3000 caracteres')
 ]
 
 
@@ -45,7 +45,7 @@ export const validacionFechaLanzamiento = [
 
 export const validacionRatingEdad = [
   body('ratingEdad')
-    .isInt({min: 0, max: 18}).withMessage('Debe ser un rating de edad entre 0 y 18')
+    .notEmpty().withMessage('El rating es obligatorio')
 ]
 
 

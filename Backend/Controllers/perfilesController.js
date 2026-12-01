@@ -38,6 +38,7 @@ export async function crearPerfilController(req, res) {
     const nuevoPerfil = await agregarPerfil({
       usuario: req.usuario.id,
       nombre: req.body.nombre,
+      clasificacionEdad: req.body.clasificacionEdad,
       avatar: req.body.avatar
   })
 
