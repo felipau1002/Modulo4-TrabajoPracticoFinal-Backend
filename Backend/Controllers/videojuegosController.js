@@ -3,8 +3,8 @@ import { obtenerVideojuegos, obtenerVideojuegoPorID, agregarVideojuego, editarVi
 
 export async function obtenerJuegosController(req, res) {
   try {
-    const { pagina = 1, fechaLanzamiento, ratingEdad, busqueda } = req.query
-    const juegos = await obtenerVideojuegos( Number(pagina), fechaLanzamiento, ratingEdad, busqueda)
+    const { pagina = 1, fechaLanzamiento, ratingEdad, busqueda, clasificacionEdad } = req.query
+    const juegos = await obtenerVideojuegos( Number(pagina), fechaLanzamiento, ratingEdad, busqueda, clasificacionEdad)
 
     res.status(200).json(juegos)
   } catch (error) {

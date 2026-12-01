@@ -3,7 +3,7 @@ import Videojuego from "../Models/Videojuego.js"
 
 
 
-export async function obtenerVideojuegos(pagina, fechaLanzamiento, ratingEdad, busqueda) {
+export async function obtenerVideojuegos(pagina, fechaLanzamiento, ratingEdad, busqueda, clasificacionEdad) {
   const saltarJuegos = (pagina - 1) * 10
 
   const filtros = {}
@@ -19,13 +19,17 @@ export async function obtenerVideojuegos(pagina, fechaLanzamiento, ratingEdad, b
 
   if(ratingEdad) {
     filtros.ratingEdad = ratingEdad
+  } else if(clasificacionEdad === 'infantil') {
+    filtros.ratingEdad = { $in: ['Everyone', 'Everyone 10+'] }
+  } else if(clasificacionEdad === 'adolescente') {
+    filtros.ratingEdad = { $in: ['Everyone', 'Everyone 10+', 'Teen'] }
   }
 
   if(busqueda) {
     filtros.nombre = { $regex: busqueda, $options: 'i' }
   }
 
-  const videojuegos = await Videojuego.find(filtros).skip(saltarJuegos).limit(10)
+  const videojuegos = await Videojuego.find(filtros).skip(saltarJuegos).limit(20)
 
   const totalVideojuegos = await Videojuego.countDocuments(filtros)
 
