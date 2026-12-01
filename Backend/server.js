@@ -12,7 +12,7 @@ const app = express()
 
 
 app.use(cors({
-  origin: 'https://gameshelfproject.netlify.app/'
+  origin: 'https://gameshelfproject.netlify.app'
 }))
 
 app.use(express.json())
